@@ -9,9 +9,19 @@ import SwiftUI
 
 @main
 struct FitTrack_ProApp: App {
+    @StateObject private var workoutViewModel = WorkoutViewModel()
+    @StateObject private var exerciseViewModel = ExerciseViewModel()
+    @StateObject private var healthKitManager = HealthKitManager.shared
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(workoutViewModel)
+                .environmentObject(exerciseViewModel)
+                .environmentObject(healthKitManager)
+                .onAppear {
+                    healthKitManager.requestAuthorization()
+                }
         }
     }
 }
